@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080c13">
+    <title>Orinith CodeX</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 120 90" class="owl-logo" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#65e5ff"/>
+                            <stop offset="50%" stop-color="#25baff"/>
+                            <stop offset="100%" stop-color="#176bff"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M57 66 C45 42 25 43 9 20 C7 34 13 47 26 54 C17 53 16 61 22 69 C31 81 47 79 57 66Z" fill="url(#brandGradient)"/>
+                    <path d="M63 66 C75 42 95 43 111 20 C113 34 107 47 94 54 C103 53 104 61 98 69 C89 81 73 79 63 66Z" fill="url(#brandGradient)"/>
+                    <path d="M18 52 C28 48 43 53 55 72 C45 82 29 80 21 69 C17 63 16 57 18 52Z" fill="#0b1524" stroke="url(#brandGradient)" stroke-width="3"/>
+                    <path d="M102 52 C92 48 77 53 65 72 C75 82 91 80 99 69 C103 63 104 57 102 52Z" fill="#0b1524" stroke="url(#brandGradient)" stroke-width="3"/>
+                    <circle cx="39" cy="65" r="3.5" fill="#d9faff"/>
+                    <circle cx="81" cy="65" r="3.5" fill="#d9faff"/>
+                    <path d="M60 70 L68 82 L60 90 L52 82Z" fill="url(#brandGradient)"/>
+                </svg>
+            </div>
+            <span>Orinith <strong>CodeX</strong></span>
+        </div>
+
+        <button class="new-chat" id="newChatBtn">
+            <i class="fa-solid fa-plus"></i>
+            <span>New Chat</span>
+        </button>
+
+        <div class="history-section">
+            <p class="section-label">RECENT CHATS</p>
+            <div id="chatHistory"></div>
+        </div>
+
+        <div class="sidebar-footer">
+            <span class="connection-dot"></span>
+            <span>Local AI workspace</span>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="sidebarToggle" class="icon-btn"
+                        title="Toggle sidebar" aria-label="Toggle sidebar"
+                        aria-expanded="true">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <span class="topbar-title">Orinith CodeX</span>
+            </div>
+
+            <button class="icon-btn" id="clearChatBtn"
+                    title="New conversation" aria-label="New conversation">
+                <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+        </header>
+
+        <section class="chat-area" id="chatMessages">
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-logo">
+                    <svg viewBox="0 0 120 90" class="owl-logo" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="welcomeGradient" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#70eaff"/>
+                                <stop offset="50%" stop-color="#20baff"/>
+                                <stop offset="100%" stop-color="#176bff"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M57 66 C45 42 25 43 9 20 C7 34 13 47 26 54 C17 53 16 61 22 69 C31 81 47 79 57 66Z" fill="url(#welcomeGradient)"/>
+                        <path d="M63 66 C75 42 95 43 111 20 C113 34 107 47 94 54 C103 53 104 61 98 69 C89 81 73 79 63 66Z" fill="url(#welcomeGradient)"/>
+                        <path d="M18 52 C28 48 43 53 55 72 C45 82 29 80 21 69 C17 63 16 57 18 52Z" fill="#0b1524" stroke="url(#welcomeGradient)" stroke-width="3"/>
+                        <path d="M102 52 C92 48 77 53 65 72 C75 82 91 80 99 69 C103 63 104 57 102 52Z" fill="#0b1524" stroke="url(#welcomeGradient)" stroke-width="3"/>
+                        <circle cx="39" cy="65" r="3.5" fill="#e1fbff"/>
+                        <circle cx="81" cy="65" r="3.5" fill="#e1fbff"/>
+                        <path d="M60 70 L68 82 L60 90 L52 82Z" fill="url(#welcomeGradient)"/>
+                    </svg>
+                </div>
+
+                <h1>What are we<br><span>working on?</span></h1>
+                <p>Your coding workspace. Debug, build, and understand code.</p>
+
+                <div class="suggestions">
+                    <button class="suggestion">
+                        <i class="fa-solid fa-bug"></i>
+                        <span>
+                            <strong>Debug my code</strong>
+                            <small>Find and fix programming errors</small>
+                        </span>
+                    </button>
+                    <button class="suggestion">
+                        <i class="fa-solid fa-code"></i>
+                        <span>
+                            <strong>Generate code</strong>
+                            <small>Turn ideas into working code</small>
+                        </span>
+                    </button>
+                    <button class="suggestion">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <span>
+                            <strong>Explain code</strong>
+                            <small>Understand code step by step</small>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="input-wrapper">
+            <div id="selectedFile" class="selected-file"></div>
+
+            <div class="composer">
+                <button id="uploadBtn" class="tool-btn"
+                        title="Attach code file" aria-label="Attach code file">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+
+                <input type="file" id="fileInput"
+                       accept=".py,.java,.js,.c,.cpp,.h,.html,.css,.sql" hidden>
+
+                <textarea id="messageInput"
+                          placeholder="Ask Orinith"
+                          rows="1"></textarea>
+
+                <button id="sendBtn" class="send-btn"
+                        title="Send message" aria-label="Send message">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+
+            <p class="composer-hint">Orinith can make mistakes. Verify important code before using it.</p>
+        </footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
